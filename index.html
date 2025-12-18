@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Crujido de la Naturaleza | Frutos Secos Premium en Talavera</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #7a9b4e;
+      --secondary: #3a2a1a;
+      --accent: #d4a373;
+      --bg-light: #f6f1e9;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--secondary);
+      scroll-behavior: smooth;
+      padding-top: 70px;
+      line-height: 1.6;
+    }
+
+    /* --- NAVEGACIÓN --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      z-index: 1000;
+      height: 70px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      list-style: none;
+      gap: 5px;
+    }
+
+    .nav-tabs li a {
+      text-decoration: none;
+      color: var(--secondary);
+      padding: 8px 15px;
+      font-weight: 600;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-size: 0.85rem;
+    }
+
+    .nav-tabs li a:hover {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    /* --- HERO --- */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                  url('https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: clamp(80px, 15vh, 150px) 20px;
+      border-radius: 0 0 60px 60px;
+    }
+
+    header h1 {
+      font-size: clamp(2.2rem, 8vw, 4.5rem);
+      margin-bottom: 15px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      font-style: italic;
+      color: #e9edc9;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background-color: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(122, 155, 78, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(122, 155, 78, 0.5);
+    }
+
+    /* --- SECCIONES --- */
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 4px;
+      background: var(--primary);
+      margin: 15px auto;
+      border-radius: 10px;
+    }
+
+    /* --- CONÓCENOS --- */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .about-img {
+      border-radius: 30px;
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    /* --- PRODUCTOS --- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: 0.4s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover { transform: translateY(-10px); }
+    
+    .card-img-container {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-container img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .card-body { padding: 30px; text-align: center; flex-grow: 1; }
+    .card-body h3 { margin-bottom: 15px; color: var(--primary); font-size: 1.5rem; }
+    .card-body p { font-size: 0.95rem; color: #555; margin-bottom: 20px; }
+    
+    .product-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .product-tag {
+      background: var(--bg-light);
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--secondary);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* --- CONTACTO --- */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .contact-box {
+      background: var(--white);
+      padding: 40px;
+      border-radius: 40px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .contact-box i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: var(--secondary);
+      color: rgba(255,255,255,0.8);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #25d366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      z-index: 1001;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .nav-tabs { display: none; } /* En móviles podríamos usar un menú hamburguesa, aquí lo simplificamos */
+      .about-content { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .about-img { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#inicio" class="logo">
+        <i class="fas fa-leaf"></i>
+        <span>El Crujido de la Naturaleza</span>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#conocenos">Conócenos</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="inicio">
+    <h1>El Crujido de la Naturaleza</h1>
+    <p>Calidad premium en frutos secos y snacks naturales</p>
+    <a href="#productos" class="btn">Ver Catálogo</a>
+  </header>
+
+  <!-- SECCIÓN CONÓCENOS -->
+  <section id="conocenos">
+    <h2 class="section-title">Nuestra Historia</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <h3>Pasión por lo Natural</h3>
+        <p>En <strong>El Crujido de la Naturaleza</strong>, nacimos con la misión de acercar a las familias de Talavera y Andahuaylas una alternativa de alimentación más consciente, saludable y deliciosa.</p>
+        <p>Seleccionamos meticulosamente cada fruto de los mejores productores, asegurando que lleguen a tu mesa con la frescura y el valor nutricional que tu cuerpo merece. Creemos que un pequeño cambio en tus snacks puede marcar una gran diferencia en tu bienestar.</p>
+        <p>Nuestro compromiso es la calidad premium y el trato cercano, ofreciendo siempre lo mejor de la tierra con el crujido perfecto.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=800&q=80" alt="Frutos secos en bolsas de tela naturales" class="about-img">
+    </div>
+  </section>
+
+  <!-- SECCIÓN PRODUCTOS -->
+  <section id="productos">
+    <h2 class="section-title">Nuestra Selección Premium</h2>
+    <div class="product-grid">
+      
+      <!-- Frutos Secos -->
+      <div class="card">
+        <div class="card-img-container">
+          <span class="category-badge">Premium</span>
+          <img src="https://images.unsplash.com/photo-1590779033100-9f60705a2f3b?auto=format&fit=crop&w=800&q=80" alt="Variedad de almendras y nueces frescas">
+        </div>
+        <div class="card-body">
+          <h3>Frutos Secos</h3>
+          <p>Grados seleccionados de la mejor cosecha. Frescura garantizada en cada empaque.</p>
+          <div class="product-list">
+            <span class="product-tag">Almendras</span>
+            <span class="product-tag">Nueces de Castilla</span>
+            <span class="product-tag">Pecanas</span>
+            <span class="product-tag">Castañas</span>
+            <span class="product-tag">Pistachos</span>
+            <span class="product-tag">Avellanas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fruta Deshidratada -->
+      <div class="card">
+        <div class="card-img-container">
+          <span class="category-badge">Natural</span>
+          <img src="https://images.unsplash.com/photo-1595122105401-b1297587842e?auto=format&fit=crop&w=800&q=80" alt="Frutas deshidratadas naturales">
+        </div>
+        <div class="card-body">
+          <h3>Fruta Deshidratada</h3>
+          <p>El dulzor natural concentrado sin químicos. Ideal para tu dosis diaria de fibra.</p>
+          <div class="product-list">
+            <span class="product-tag">Pasas Rubias</span>
+            <span class="product-tag">Guindones</span>
+            <span class="product-tag">Damascos</span>
+            <span class="product-tag">Higos Secos</span>
+            <span class="product-tag">Piña</span>
+            <span class="product-tag">Aguaymanto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mixes Especiales -->
+      <div class="card">
+        <div class="card-img-container">
+          <span class="category-badge">Energético</span>
+          <img src="https://images.unsplash.com/photo-1536620452330-804153099986?auto=format&fit=crop&w=800&q=80" alt="Mezcla de frutos energéticos">
+        </div>
+        <div class="card-body">
+          <h3>Mixes Especiales</h3>
+          <p>Combinaciones maestras creadas para darte la energía necesaria en tu día.</p>
+          <div class="product-list">
+            <span class="product-tag">Mix Estudiantil</span>
+            <span class="product-tag">Mix Deportivo</span>
+            <span class="product-tag">Mix Tropical</span>
+            <span class="product-tag">Mix Relajante</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <h2 class="section-title">Encuéntranos en Talavera</h2>
+    <div class="contact-wrapper">
+      <div class="contact-box">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Nuestra Ubicación</h3>
+        <p>Jirón Cajamarca<br>(A un paso de la Plaza de Armas)<br>Talavera, Apurímac</p>
+      </div>
+      <div class="contact-box">
+        <i class="fas fa-comments"></i>
+        <h3>Haz tu Pedido</h3>
+        <p>Escríbenos directamente por WhatsApp:</p>
+        <strong style="font-size: 1.8rem; color: var(--primary); display: block; margin: 10px 0;">940 513 911</strong>
+        <a href="https://wa.me/51940513911" class="btn">Chatear ahora</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 El Crujido de la Naturaleza. Lo mejor de la tierra para Talavera.</p>
+  </footer>
+
+  <a href="https://wa.me/51940513911" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
